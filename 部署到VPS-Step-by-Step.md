@@ -53,10 +53,10 @@ curl http://127.0.0.1:12580
 
 # 2 配置nginx
 
-下载nginx。
+安装nginx。
 
 ```shell
-wget nginx
+sudo apt-get install nginx
 ```
 
 修改nginx的配置中的server部分，设置reverse proxy到proxypool服务的端口。默认配置文件路径可以使用nginx -h查看，通常入口配置文件中会包含了sites-enable文件夹下的配置。具体情况请按以自己的机器为准。
