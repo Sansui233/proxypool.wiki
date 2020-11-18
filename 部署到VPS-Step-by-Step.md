@@ -13,30 +13,14 @@
 
 ```shell
 wget https://github.com/Sansui233/proxypool/releases/download/v0.4.3/proxypool-linux-amd64-v0.4.3.gz # 下载
-gzip -d proxypool-linux-amd64-v0.4.3.gz # 解压
-mv proxypool-linux-amd64-v0.4.3 proxypool #重命名
+gzip -d proxypool-linux-amd64-v0.4.4.gz # 解压
+mv proxypool-linux-amd64-v0.4.4 proxypool #重命名
 chmod 755 proxypool # 赋予执行权限
 ```
 
 再自行下载配置文件(config.yaml与source.yaml)，放在与proxypool相同目录下，不赘述。
 
-在config.yaml中设置前端显示的端口。由于https，建议值443。
-
-```
-# 于config.yaml
-port: 443
-```
-
-设置环境变量（proxypool服务的端口)。由于nginx需要用到80和443，proxypool不能工作在80与443。以下例子为12580。
-
-```shell
-echo "export PORT=12580" >> ~/.bash_profile
-source ~/.bash_profile
-```
-
-如果之后遇到因为端口冲突导致的启动失败请使用其他端口。记得改完执行source，使用`echo $PORT`查看环境变量是否生效。
-
-> 关于端口占用的问题，诸如“有其他程序已经运行了，可以不用443端口吗”之类的问题。**都可以改**。环境变量与config文件里的端口都可以自己改，请确保自己理解各个端口是怎么工作的。config文件只影响前端显示的内容。实际运行的路径是由环境变量与nginx的反代控制的
+在config.yaml中的`port`字段设置运行的端口。留空为12580。
 
 后台运行
 
