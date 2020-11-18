@@ -23,7 +23,7 @@ chmod 755 proxypool # 赋予执行权限
 再自行下载配置文件(config.yaml与source.yaml)，放在与proxypool相同目录下。
 ```shell
 wget https://raw.githubusercontent.com/Sansui233/proxypool/master/config/config.yaml
-wget https://https://raw.githubusercontent.com/Sansui233/proxypool/master/config/source.yaml
+wget https://raw.githubusercontent.com/Sansui233/proxypool/master/config/source.yaml
 ```
 
 在config.yaml中的`port`字段设置运行的端口。留空为`12580`。`source`字段更改为`./source.yaml`。**所有字段均可自行按需更改**。
