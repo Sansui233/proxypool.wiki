@@ -1,5 +1,7 @@
 由于前端写死了https，但proxypool没有添加https中间件的支持只支持http。推荐使用nginx的reverse proxy支持域名的https。以下以Ubuntu为例说明简单的步骤。
 
+需要准备一个申请好并添加了DNS解析的的域名。
+
 # 1 部署到VPS
 
 登录到VPS后，下载编译好的版本。
