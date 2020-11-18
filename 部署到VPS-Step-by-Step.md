@@ -27,12 +27,14 @@ chmod 755 proxypool # 赋予执行权限
 port: 443
 ```
 
-设置环境变量（proxypool服务的端口)。由于nginx需要用到80和443，proxypool不能工作在80与443。以下例子为8080。如果之后遇到因为端口冲突导致的启动失败请使用其他端口。
+设置环境变量（proxypool服务的端口)。由于nginx需要用到80和443，proxypool不能工作在80与443。以下例子为8080。
 
 ```shell
 export PORT=8080 >> ~/.bash_profile
 source ~/.bash_profile
 ```
+
+如果之后遇到因为端口冲突导致的启动失败请使用其他端口。记得改完执行source，使用`echo $PORT`查看环境变量是否生效。
 
 后台运行
 
