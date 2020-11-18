@@ -1,6 +1,11 @@
 由于前端写死了https，但proxypool没有添加https中间件的支持只支持http。推荐使用nginx的reverse proxy支持域名的https。以下以Ubuntu为例说明简单的步骤。
 
-需要准备一个申请好并添加了DNS解析的的域名。
+需要准备
+- 一个申请好并添加了DNS解析的的域名(freenom可以申请免费域名并解析)
+- 一台VPS
+- 具有使用ssh登录VPS与基本命令行操作的技能
+
+如果以上超纲了，请使用README中的heroku部署。
 
 # 1 部署到VPS
 
