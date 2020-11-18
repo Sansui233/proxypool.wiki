@@ -18,7 +18,7 @@ mv proxypool-linux-amd64-v0.4.3 proxypool #重命名
 chmod 755 proxypool # 赋予执行权限
 ```
 
-再自行下载配置文件(config.yaml与source.yaml)，不赘述。
+再自行下载配置文件(config.yaml与source.yaml)，放在与proxypool相同目录下，不赘述。
 
 在config.yaml中设置前端显示的端口。由于https，建议值443。
 
