@@ -37,7 +37,7 @@ curl http://127.0.0.1:12580
 
 # 2 配置nginx
 
-安装nginx。
+下载并安装nginx。
 
 ```shell
 sudo apt-get install nginx
