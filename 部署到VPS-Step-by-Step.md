@@ -27,10 +27,10 @@ chmod 755 proxypool # 赋予执行权限
 port: 443
 ```
 
-设置环境变量（proxypool服务的端口)。由于nginx需要用到80和443，proxypool不能工作在80与443。以下例子为8080。
+设置环境变量（proxypool服务的端口)。由于nginx需要用到80和443，proxypool不能工作在80与443。以下例子为12580。
 
 ```shell
-export PORT=8080 >> ~/.bash_profile
+export PORT=12580 >> ~/.bash_profile
 source ~/.bash_profile
 ```
 
@@ -48,7 +48,7 @@ bg
 检查前端是否正常工作
 
 ```shell
-curl http://127.0.0.1:8080
+curl http://127.0.0.1:12580
 ```
 
 # 2 配置nginx
@@ -68,7 +68,7 @@ server {
 	server_name proxypoolss.tk; # 你的域名
 
 	location / {
-		proxy_pass http://127.0.0.1:8080/; # proxypool服务的地址
+		proxy_pass http://127.0.0.1:12580/; # proxypool服务的地址
 	}
 }
 ```
