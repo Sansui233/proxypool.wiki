@@ -98,4 +98,9 @@ sudo certbot --nginx
 nginx -s reload
 ```
 
+查看是否正常工作
+```
+curl https://127.0.0.1:443
+```
+
 完成，可以使用https访问了。
