@@ -7,7 +7,7 @@
 ```shell
 curl https://github.com/Sansui233/proxypool/releases/download/v0.4.3/proxypool-linux-amd64-v0.4.3.gz # 下载
 gzip -d proxypool-linux-amd64-v0.4.3.gz # 解压
-mv proxypool-linux-amd64-v0.4.3.gz proxypool #重命名
+mv proxypool-linux-amd64-v0.4.3 proxypool #重命名
 chmod 755 proxypool # 赋予执行权限
 ```
 
