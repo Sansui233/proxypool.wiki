@@ -30,7 +30,7 @@ port: 443
 设置环境变量（proxypool服务的端口)。由于nginx需要用到80和443，proxypool不能工作在80与443。以下例子为12580。
 
 ```shell
-export PORT=12580 >> ~/.bash_profile
+echo "export PORT=12580" >> ~/.bash_profile
 source ~/.bash_profile
 ```
 
