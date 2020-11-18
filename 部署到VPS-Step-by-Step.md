@@ -22,6 +22,8 @@ chmod 755 proxypool # 赋予执行权限
 
 在config.yaml中的`port`字段设置运行的端口。留空为12580。
 
+> 注意，如果你的环境变量中有PORT字段，会以环境变量优先。
+
 后台运行
 
 ```shell
