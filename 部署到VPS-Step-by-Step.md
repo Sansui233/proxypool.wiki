@@ -26,7 +26,7 @@ wget https://raw.githubusercontent.com/Sansui233/proxypool/master/config/config.
 wget https://https://raw.githubusercontent.com/Sansui233/proxypool/master/config/source.yaml
 ```
 
-在config.yaml中的`port`字段设置运行的端口。留空为12580。其余字段请自行按需更改。
+在config.yaml中的`port`字段设置运行的端口。留空为`12580`。`source`字段更改为`./source.yaml`。**所有字段均可自行按需更改**。
 
 > 注意，如果你的环境变量中有PORT字段，会以环境变量优先。  
 > 如果端口和已经运行的程序冲突请自行更改端口，或kill占用了端口的进程。
