@@ -1,0 +1,101 @@
+由于前端写死了https，但proxypool没有添加https中间件的支持只支持http。推荐使用nginx的reverse proxy支持域名的https。以下以Ubuntu为例说明简单的步骤。
+
+# 1 部署到VPS
+
+登录到VPS后，下载编译好的版本。
+
+```shell
+curl https://github.com/Sansui233/proxypool/releases/download/v0.4.3/proxypool-linux-amd64-v0.4.3.gz # 下载
+gzip -d proxypool-linux-amd64-v0.4.3.gz # 解压
+mv proxypool-linux-amd64-v0.4.3.gz proxypool #重命名
+chmod 755 proxypool # 赋予执行权限
+```
+
+再自行下载配置文件(config.yaml与source.yaml)，不赘述。
+
+在config.yaml中设置前端显示的端口。由于https，建议值443。
+
+```
+# 于config.yaml
+port: 443
+```
+
+设置环境变量（proxypool服务的端口)
+
+```shell
+export PORT=8080 >> ~/.bash_profile
+source ~/.bash_profile
+```
+
+后台运行
+
+```shell
+./proxypool -c config.yaml &
+bg
+```
+
+检查前端是否正常工作
+
+```shell
+curl http://127.0.0.1:8080
+```
+
+# 2 配置nginx
+
+下载nginx。
+
+```shell
+wget nginx
+```
+
+修改nginx的配置中的server部分，设置reverse proxy到proxypool服务的端口。默认配置文件路径可以使用nginx -h查看，通常入口配置文件中会包含了sites-enable文件夹下的配置。具体情况请按以自己的机器为准。
+
+```
+# 于/etc/nginx/sites-enable/default
+server {
+	listen 80; # 需要设置为80稍后certbot验证使用
+	server_name proxypoolss.tk; # 你的域名
+
+	location / {
+		proxy_pass http://127.0.0.1:8080/; # proxypool服务的地址
+	}
+}
+```
+
+启动nginx
+
+```
+nginx
+```
+
+查看是否正常工作
+
+```shell
+curl http://127.0.0.1:80
+```
+
+# 3 使用Certbot自动颁发安装证书
+
+如果遇到问题，以及详细步骤请根据[Certbot官网](https://certbot.eff.org/)操作。不同平台有差异。
+
+安装snapd。Ubuntu20.4（以及其他某些版本）已经预装了snapd，可以跳过。详细见[Certbot官网](https://certbot.eff.org/)。
+
+安装certbot
+
+``` shell
+sudo snap install --classic certbot # 安装
+sudo ln -s /snap/bin/certbot /usr/bin/certbot # 程序加入PATH
+```
+
+为nginx安装证书。需要根据引导自行完成
+
+```
+sudo certbot --nginx
+```
+
+重启nginx。
+```
+nginx -s reload
+```
+
+完成，可以使用https访问了。
