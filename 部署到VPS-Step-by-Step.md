@@ -34,7 +34,7 @@ wget https://raw.githubusercontent.com/Sansui233/proxypool/master/config/source.
 输出日志并后台运行。
 
 ```shell
-nohup ./proxypool -c config.yaml 1>>run.log 2>>err.log &
+nohup ./proxypool -c config.yaml 1>>run.log 2>>run.log &
 ```
 
 检查前端是否正常工作
