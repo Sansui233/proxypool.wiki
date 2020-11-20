@@ -31,10 +31,10 @@ wget https://raw.githubusercontent.com/Sansui233/proxypool/master/config/source.
 > 注意，如果你的环境变量中有PORT字段，会以环境变量优先。  
 > 如果端口和已经运行的程序冲突请自行更改端口，或kill占用了端口的进程。
 
-后台运行
+输出日志并后台运行。
 
 ```shell
-./proxypool -c config.yaml &
+./proxypool -c config.yaml 1>run.log 2>err.log &
 bg
 ```
 
