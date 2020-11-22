@@ -67,7 +67,7 @@ server {
 
 启动nginx
 
-```
+```shell
 nginx
 ```
 
@@ -92,17 +92,17 @@ sudo ln -s /snap/bin/certbot /usr/bin/certbot # 程序加入PATH
 
 为nginx安装证书。需要根据引导自行完成
 
-```
+```shell
 sudo certbot --nginx
 ```
 
 重启nginx
-```
+```shell
 nginx -s reload
 ```
 
 查看是否正常工作
-```
+```shell
 curl https://127.0.0.1:443
 ```
 
