@@ -14,9 +14,9 @@
 登录到VPS后，下载编译好的版本。
 
 ```shell
-wget https://github.com/Sansui233/proxypool/releases/download/v0.5.0/proxypool-linux-amd64-v0.5.1.gz # 下载
-gzip -d proxypool-linux-amd64-v0.5.1.gz # 解压
-mv proxypool-linux-amd64-v0.5.1 proxypool #重命名
+wget https://github.com/Sansui233/proxypool/releases/download/v0.5.0/proxypool-linux-amd64-v0.5.2.gz # 下载
+gzip -d proxypool-linux-amd64-v0.5.2.gz # 解压
+mv proxypool-linux-amd64-v0.5.2 proxypool #重命名
 chmod 755 proxypool # 赋予执行权限
 ```
 
